@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>SecureBank</h1>
+            </div>
+            <nav class="nav">
+                <button id="homeBtn" class="nav-btn active"><i class="fas fa-home"></i> Home</button>
+                <button id="loginBtn" class="nav-btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                <button id="registerBtn" class="nav-btn"><i class="fas fa-user-plus"></i> Register</button>
+                <button id="adminBtn" class="nav-btn"><i class="fas fa-user-shield"></i> Admin</button>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section id="homeSection" class="content-section active">
+                <div class="hero">
+                    <h2>Welcome to SecureBank</h2>
+                    <p>Your trusted banking partner for all financial needs</p>
+                    <div class="features">
+                        <div class="feature-card">
+                            <i class="fas fa-wallet"></i>
+                            <h3>Easy Transactions</h3>
+                            <p>Deposit, withdraw, and transfer money seamlessly</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-hand-holding-usd"></i>
+                            <h3>Loan Services</h3>
+                            <p>Home, Car, Education, and Personal loans</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-credit-card"></i>
+                            <h3>Credit Cards</h3>
+                            <p>Apply for premium credit cards with great benefits</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="loginSection" class="content-section">
+                <div class="form-container">
+                    <h2><i class="fas fa-sign-in-alt"></i> User Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="loginAccountNumber"><i class="fas fa-id-card"></i> Account Number</label>
+                            <input type="text" id="loginAccountNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+                    </form>
+                    <div class="demo-accounts">
+                        <h3>Demo Accounts:</h3>
+                        <p>Account 1: 1001 / password123</p>
+                        <p>Account 2: 1002 / password456</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="registerSection" class="content-section">
+                <div class="form-container">
+                    <h2><i class="fas fa-user-plus"></i> Create New Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regAccountNumber"><i class="fas fa-id-card"></i> Account Number</label>
+                            <input type="text" id="regAccountNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regAddress"><i class="fas fa-home"></i> Address</label>
+                            <input type="text" id="regAddress" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regMobile"><i class="fas fa-phone"></i> Mobile Number</label>
+                            <input type="tel" id="regMobile" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="regInitialDeposit"><i class="fas fa-money-bill-wave"></i> Initial Deposit</label>
+                            <input type="number" id="regInitialDeposit" min="1000" value="1000" required>
+                            <small>Minimum ₹1000 required</small>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Create Account</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="dashboardSection" class="content-section">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-user-circle"></i> Account Dashboard</h2>
+                    <button id="logoutBtn" class="btn logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-info-circle"></i> Account Information</h3>
+                        <div id="accountInfo"></div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-balance-scale"></i> Current Balance</h3>
+                        <div class="balance-amount" id="currentBalance">₹0.00</div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="depositBtn"><i class="fas fa-arrow-down"></i> Deposit</button>
+                            <button class="action-btn" id="withdrawBtn"><i class="fas fa-arrow-up"></i> Withdraw</button>
+                            <button class="action-btn" id="transferBtn"><i class="fas fa-exchange-alt"></i> Transfer</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-hand-holding-usd"></i> Loan Services</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="applyLoanBtn"><i class="fas fa-file-signature"></i> Apply for Loan</button>
+                            <button class="action-btn" id="loanStatusBtn"><i class="fas fa-search"></i> Check Loan Status</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3><i class="fas fa-credit-card"></i> Credit Card</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="applyCreditCardBtn"><i class="fas fa-credit-card"></i> Apply for Credit Card</button>
+                            <button class="action-btn" id="cardStatusBtn"><i class="fas fa-search"></i> Check Card Status</button>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card full-width">
+                        <h3><i class="fas fa-history"></i> Transaction History</h3>
+                        <div id="transactionHistory"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="adminSection" class="content-section">
+                <div class="admin-header">
+                    <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+                    <div class="admin-login" id="adminLoginForm">
+                        <input type="password" id="adminPassword" placeholder="Admin Password">
+                        <button id="adminLoginBtn" class="btn"><i class="fas fa-sign-in-alt"></i> Login as Admin</button>
+                    </div>
+                    <div class="admin-controls" id="adminControls" style="display: none;">
+                        <button id="adminLogoutBtn" class="btn logout-btn"><i class="fas fa-sign-out-alt"></i> Logout Admin</button>
+                    </div>
+                </div>
+                
+                <div id="adminDashboard" class="admin-dashboard" style="display: none;"></div>
+            </section>
+
+            <div id="transactionModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <div id="modalContent"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 SecureBank. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#"><i class="fas fa-phone"></i> Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>
